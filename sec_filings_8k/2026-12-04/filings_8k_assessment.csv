@@ -1,0 +1,4 @@
+symbol,filingDate,filing_detail_url,document_type,document_description,document_url,matched,error
+AMPY,2026-12-04 00:00:00,https://www.sec.gov/Archives/edgar/data/1533924/000110465926134526/0001104659-26-134526-index.htm,8-K,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1533924/000110465926134526/tm2631141d1_8k.htm,True,
+AMPY,2026-12-04 00:00:00,https://www.sec.gov/Archives/edgar/data/1533924/000110465926134526/0001104659-26-134526-index.htm,EX-10.1,EXHIBIT 10.1,https://www.sec.gov/Archives/edgar/data/1533924/000110465926134526/tm2631141d1_ex10-1.htm,True,
+None,2026-12-04 00:00:00,https://www.sec.gov/Archives/edgar/data/1193311/000119312526487639/0001193125-26-487639-index.htm,8-K,8-K,https://www.sec.gov/Archives/edgar/data/1193311/000119312526487639/d158612d8k.htm,False,
