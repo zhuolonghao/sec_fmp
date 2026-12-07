@@ -30,6 +30,16 @@ class ZScoreConfig:
     decline_thresholds:
         Simple cumulative-decline thresholds expressed as decimal fractions.
         For example, 0.10 means a 10% decline from the anchor close.
+    include_upside:
+        Opt-in. When True, also calculate the upside mirror of every
+        downside statistic, reusing the same thresholds:
+
+        - z_high and high_trigger_p{N} / trigger_price_p{N}
+          (mirror of z_low and low_trigger_n{N} / trigger_price_n{N})
+        - rally_trigger_{D} / rally_trigger_price_{D}
+          (mirror of decline_trigger_{D} / decline_trigger_price_{D})
+
+        Defaults to False so existing callers get unchanged output.
     """
 
     anchor_date: str = "2026-05-01"
@@ -37,6 +47,7 @@ class ZScoreConfig:
     horizon: int = 20
     thresholds: tuple[float, ...] = (2.0, 2.5)
     decline_thresholds: tuple[float, ...] = (0.10, 0.15, 0.20)
+    include_upside: bool = False
 
 
 def _threshold_suffix(threshold: float) -> str:
@@ -275,6 +286,68 @@ def calculate_frozen_sigma(
     return sigma_daily
 
 
+def _add_upside_statistics(
+    result: pd.DataFrame,
+    config: ZScoreConfig,
+    *,
+    denominator: float,
+    anchor_close: float,
+) -> None:
+    """
+    Add upside-mirror columns to ``result`` in place.
+
+    Uses the same frozen sigma denominator, the same h-period reference
+    close, and the same thresholds as the downside calculations.
+
+    Upside z-score (mirror of z_low)
+    --------------------------------
+    z_high =
+        ln(high_t / close_{t-h})
+        / (sigma_daily * sqrt(h))
+
+    trigger_price_p{N} = reference_close * exp(+N * denominator)
+    high_trigger_p{N}  = z_high >= +N
+
+    Anchor rally (mirror of anchor decline)
+    ---------------------------------------
+    rally_trigger_price_{D} = anchor_close * (1 + D)
+    rally_trigger_{D}       = high_t >= rally_trigger_price_{D}
+
+    Like the downside flags, these are daily conditions, not sticky flags.
+    """
+    result["return_h_high_log"] = np.log(
+        result["high"]
+        / result["reference_close"]
+    )
+
+    result["z_high"] = (
+        result["return_h_high_log"]
+        / denominator
+    )
+
+    for threshold in config.thresholds:
+        suffix = _threshold_suffix(threshold)
+
+        result[f"trigger_price_p{suffix}"] = (
+            result["reference_close"]
+            * np.exp(threshold * denominator)
+        )
+
+        result[f"high_trigger_p{suffix}"] = (
+            result["z_high"] >= threshold
+        )
+
+    for threshold in config.decline_thresholds:
+        suffix = _decline_suffix(threshold)
+        trigger_price = anchor_close * (1.0 + threshold)
+
+        result[f"rally_trigger_price_{suffix}"] = trigger_price
+
+        result[f"rally_trigger_{suffix}"] = (
+            result["high"] >= trigger_price
+        )
+
+
 def calculate_symbol_z_statistics(
     symbol_df: pd.DataFrame,
     config: ZScoreConfig,
@@ -418,6 +491,15 @@ def calculate_symbol_z_statistics(
 
         result[f"decline_trigger_{suffix}"] = (
             result["low"] <= trigger_price
+        )
+
+    # Optional upside mirror (opt-in via config.include_upside).
+    if config.include_upside:
+        _add_upside_statistics(
+            result,
+            config,
+            denominator=denominator,
+            anchor_close=anchor_close,
         )
 
     # Signal evaluation begins after the anchor date.

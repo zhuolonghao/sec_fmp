@@ -94,6 +94,7 @@ config = ZScoreConfig(
     horizon=20,
     thresholds=(1.0, 1.5, 2.0, 2.5),
     decline_thresholds=(0.10, 0.15, 0.20, 0.25, 0.30),
+    include_upside=True,
 )
 
 z_df, error_df = calculate_all_z_statistics(
@@ -110,18 +111,48 @@ z_df_display = format_z_statistics(
 
 wulf_columns = [    
     "symbol","anchor_date","anchor_close","sigma (%)",
-    "date","open","low","close","cumulative_return_from_anchor",
+    "date","open","high","low","close","cumulative_return_from_anchor",
 
-    'decline_trigger_price_10', 'decline_trigger_10',
-    'decline_trigger_price_15', 'decline_trigger_15',
-    'decline_trigger_price_20', 'decline_trigger_20',
-    'decline_trigger_price_25', 'decline_trigger_25',
-    'decline_trigger_price_30', 'decline_trigger_30',
-    
-    "trigger_price_n1_0",'low_trigger_n1_0',
-    "trigger_price_n1_5",'low_trigger_n1_5',
-    "trigger_price_n2_0",'low_trigger_n2_0',
-    "trigger_price_n2_5",'low_trigger_n2_5'
+    # 'decline_trigger_price_10',
+    'decline_trigger_10',
+    # 'decline_trigger_price_15',
+    'decline_trigger_15',
+    # 'decline_trigger_price_20',
+    'decline_trigger_20',
+    # 'decline_trigger_price_25',
+    'decline_trigger_25',
+    # 'decline_trigger_price_30',
+    'decline_trigger_30',
+
+    # "trigger_price_n1_0",
+    'low_trigger_n1_0',
+    # "trigger_price_n1_5",
+    'low_trigger_n1_5',
+    # "trigger_price_n2_0",
+    'low_trigger_n2_0',
+    # "trigger_price_n2_5",
+    'low_trigger_n2_5',
+
+    # --- Upside mirror (intraday high) ---
+    # 'rally_trigger_price_10',
+    'rally_trigger_10',
+    # 'rally_trigger_price_15',
+    'rally_trigger_15',
+    # 'rally_trigger_price_20',
+    'rally_trigger_20',
+    # 'rally_trigger_price_25',
+    'rally_trigger_25',
+    # 'rally_trigger_price_30',
+    'rally_trigger_30',
+
+    # "trigger_price_p1_0",
+    'high_trigger_p1_0',
+    # "trigger_price_p1_5",
+    'high_trigger_p1_5',
+    # "trigger_price_p2_0",
+    'high_trigger_p2_0',
+    # "trigger_price_p2_5",
+    'high_trigger_p2_5',
 ]
 
 column_rename_map = {
@@ -129,32 +160,60 @@ column_rename_map = {
     "anchor_close": "anchor close",
     "cumulative_return_from_anchor": "ret_itd (%)",
     
-    "decline_trigger_price_10": "px dd10",
-    "decline_trigger_10": "trig dd10",
+    # "decline_trigger_price_10": "px dd10",
+    "decline_trigger_10": "10pct_down",
 
-    "decline_trigger_price_15": "px dd15",
-    "decline_trigger_15": "trig dd15",
+    # "decline_trigger_price_15": "px dd15",
+    "decline_trigger_15": "15pct_down",
 
-    "decline_trigger_price_20": "px dd20",
-    "decline_trigger_20": "trig dd20",
+    # "decline_trigger_price_20": "px dd20",
+    "decline_trigger_20": "20pct_down",
 
-    "decline_trigger_price_25": "px dd25",
-    "decline_trigger_25": "trig dd25",
+    # "decline_trigger_price_25": "px dd25",
+    "decline_trigger_25": "25pct_down",
 
-    "decline_trigger_price_30": "px dd30",
-    "decline_trigger_30": "trig dd30",
+    # "decline_trigger_price_30": "px dd30",
+    "decline_trigger_30": "30pct_down",
 
-    "trigger_price_n1_0": "px z1.0",
-    "low_trigger_n1_0": "trig z1.0",
+    # "trigger_price_n1_0": "px z1.0",
+    "low_trigger_n1_0": "z1p0_down",
 
-    "trigger_price_n1_5": "px z1.5",
-    "low_trigger_n1_5": "trig z1.5",
+    # "trigger_price_n1_5": "px z1.5",
+    "low_trigger_n1_5": "z1p5_down",
 
-    "trigger_price_n2_0": "px z2.0",
-    "low_trigger_n2_0": "trig z2.0",
+    # "trigger_price_n2_0": "px z2.0",
+    "low_trigger_n2_0": "z2p0_down",
 
-    "trigger_price_n2_5": "px z2.5",
-    "low_trigger_n2_5": "trig z2.5",
+    # "trigger_price_n2_5": "px z2.5",
+    "low_trigger_n2_5": "z2p5_down",
+
+    # --- Upside mirror ---
+    # "rally_trigger_price_10": "px up10",
+    "rally_trigger_10": "10pct_up",
+
+    # "rally_trigger_price_15": "px up15",
+    "rally_trigger_15": "15pct_up",
+
+    # "rally_trigger_price_20": "px up20",
+    "rally_trigger_20": "20pct_up",
+
+    # "rally_trigger_price_25": "px up25",
+    "rally_trigger_25": "25pct_up",
+
+    # "rally_trigger_price_30": "px up30",
+    "rally_trigger_30": "30pct_up",
+
+    # "trigger_price_p1_0": "px z+1.0",
+    "high_trigger_p1_0": "z1p0_up",
+
+    # "trigger_price_p1_5": "px z+1.5",
+    "high_trigger_p1_5": "z1p5_up",
+
+    # "trigger_price_p2_0": "px z+2.0",
+    "high_trigger_p2_0": "z2p0_up",
+
+    # "trigger_price_p2_5": "px z+2.5",
+    "high_trigger_p2_5": "z2p5_up",
 }
 
 output_df = (
@@ -184,4 +243,3 @@ for symbol in np.unique(tickers):
         print(f"Saved {symbol_file}")
     else:
         print(f"\n--- Fail to write {symbol} to csv---")
-
