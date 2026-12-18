@@ -1,0 +1,52 @@
+Category,Metric,AAPL,VIAV
+Header,Fiscal Period,2026-Q4,2027-Q1
+Header,Statement Date,2026-09-30,2026-10-31
+Header,Filing Date,2026-11-03,2026-11-05
+Revenue & Margin,Segment-1,iPhone,Product
+Revenue & Margin,Segment-1 %,53.1%,87.2%
+Revenue & Margin,Segment-2,Service,Service
+Revenue & Margin,Segment-2 %,25.8%,12.8%
+Revenue & Margin,Segment-3,Mac,Service Enablement
+Revenue & Margin,Segment-3 %,7.9%,11.7%
+Revenue & Margin,Others,"Wearables, Home and Accessories, iPad",Service Enablement
+Revenue & Margin,Others %,13.3%,9.9%
+Revenue & Margin,Revenue Total ($k),"478,834,000","1,688,500"
+Revenue & Margin,Rev-CoGS / Rev,48.79%,58.94%
+Revenue & Margin,Rev-CoGS-SG&A / Rev,42.57%,28.78%
+Revenue & Margin,Rev-CoGs-SG&A-Other.OpEx / Rev,33.01%,9.75%
+Revenue & Margin,Net Income / Rev,27.60%,3.97%
+EBITDA,Net Income ($k),"132,175,000","67,000"
+EBITDA,D & A ($k),"13,423,000","120,500"
+EBITDA,Net Interest Expense ($k),0,"45,700"
+EBITDA,Tax Provision ($k),"27,062,000","40,400"
+EBITDA,EBITDA ($k),"172,660,000","273,600"
+EBITDA,Stock-Based Comp ($k),"13,789,000","57,900"
+EBITDA,Others Adj.,TBD,TBD
+EBITDA,Adj. EBITDA,TBD,TBD
+EBITDA,Covenant EBITDA,TBD,TBD
+Capital Structure,Stock Price,341.07,47.10
+Capital Structure,O/S Shares,"14,570,195,000","246,500,000"
+Capital Structure,Market Capitalization ($k),"4,969,456,409","11,610,150"
+Capital Structure,Cash ($k),"36,305,000","526,700"
+Capital Structure,Debt ($k),"80,111,000","683,200"
+Capital Structure,Enterprise Value ($k),"5,013,262,409","11,766,650"
+Capital Structure,EV / (EBITDA + SBC),26.9x,35.5x
+Capital Structure,netCommonStockIssuance ($k),"-24,296,000","-146,100"
+Capital Structure,netDebtIssuance ($k),"-4,250,000",-100
+Liquidity & Cash Flow,DSO,50.8,74.0
+Liquidity & Cash Flow,DIO,14.2,81.3
+Liquidity & Cash Flow,DPO,102.2,48.9
+Liquidity & Cash Flow,CCC,-37.2,106.4
+Liquidity & Cash Flow,OCF ($k),"145,097,000","187,600"
+Liquidity & Cash Flow,CapEx ($k),"-9,041,000","-34,600"
+Liquidity & Cash Flow,FCF ($k),"136,056,000","153,000"
+BQR-Mid-Mkt,Total Debt / Equity,0.7x,0.5x
+BQR,Total Debt / Adj Ebitda,0.5x,2.5x
+BQR,Adj Ebitda / Interest Expense,-999.0x,6.0x
+BQR,Net Income before extraordinary ($k),"132,175,000","67,000"
+BQR,(NCO-CAPEX) / Total Debt,169.83%,22.39%
+BQR,Score: Operating Leverage,15,42
+BQR,Score: ICR,75,48
+BQR,Score: Net Income,15,45
+BQR,Score: FCF/Debt,15,45
+BQR,BQR,24.0,44.4

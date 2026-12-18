@@ -64,7 +64,7 @@ class FMPClient:
         elif endpoint in ('sec-filings-8k'):
             url = f"{self.base_url}/{endpoint}?from={from_date_8k}&to={to_date}&page=0&limit=1000&apikey={self.api_key}"
         else:
-            url = f"{self.base_url}/{endpoint}?symbol={symbol}&period=quarter&limit=20&apikey={self.api_key}"
+            url = f"{self.base_url}/{endpoint}?symbol={symbol}&period=quarter&limit=100&apikey={self.api_key}"
         if not self.api_key:
             msg = "FMP_API_KEY is not set in this environment."
             if raise_on_error:
@@ -156,6 +156,7 @@ class FinancialAnalyzer:
                     'Stock Price': 'Capital Structure', 'O/S Shares': 'Capital Structure',
                     'Market Capitalization ($k)': 'Capital Structure', 'Cash ($k)': 'Capital Structure',
                     'Debt ($k)': 'Capital Structure', 'Enterprise Value ($k)': 'Capital Structure',
+                    'EV / (EBITDA + SBC)': 'Capital Structure',
                     'netCommonStockIssuance ($k)': 'Capital Structure', 'netDebtIssuance ($k)': 'Capital Structure',
                     
                     'DSO': 'Liquidity & Cash Flow', 'DIO': 'Liquidity & Cash Flow',
@@ -356,6 +357,9 @@ class FinancialAnalyzer:
         tax = row_dict.get('incomeTaxExpense', 0)
         ebitda = ni + tax - net_int_val + da
         sbc = row_dict.get('stockBasedCompensation',0)
+        ev = row_dict.get('enterpriseValue', 0)
+        ebitda_sbc = ebitda + sbc
+        ev_ebitda_sbc = ev / ebitda_sbc if ebitda_sbc > 0 else None
 
         ocf = row_dict.get('operatingCashFlow', 0)
         capex = row_dict.get('investmentsInPropertyPlantAndEquipment', 0)
@@ -411,7 +415,8 @@ class FinancialAnalyzer:
             'Market Capitalization ($k)': f"{row_dict.get('marketCapitalization', 0)/1e3:,.0f}",
             'Cash ($k)': f"{row_dict.get('cashAndCashEquivalents', 0)/1e3:,.0f}",
             'Debt ($k)': f"{debt/1e3:,.0f}",
-            'Enterprise Value ($k)':  f"{row_dict.get('enterpriseValue', 0)/1e3:,.0f}",
+            'Enterprise Value ($k)':  f"{ev/1e3:,.0f}",
+            'EV / (EBITDA + SBC)': f"{ev_ebitda_sbc:.1f}x" if ev_ebitda_sbc is not None else "N/A",
             'netCommonStockIssuance ($k)': f"{row_dict.get('netCommonStockIssuance', 0)/1e3:,.0f}",
             'netDebtIssuance ($k)': f"{row_dict.get('netDebtIssuance', 0)/1e3:,.0f}",
             # liquidity & Cash flow
